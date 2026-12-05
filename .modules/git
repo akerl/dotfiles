@@ -20,4 +20,9 @@ if command -v gh &>/dev/null ; then
     function gm() {
         gh pr create --label mergewhenready --body '' -t "$1"
     }
+
+    function gmo() {
+        gm "$1"
+        gh pr view --web
+    }
 fi
