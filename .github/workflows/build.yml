@@ -16,6 +16,7 @@ jobs:
         submodules: recursive
     - name: Post to hook-exporter
       uses: akerl/.github/actions/hook-exporter@main
+      if: always() && github.ref == 'refs/heads/main'
       with:
         token: ${{ secrets.EXPORTER_TOKEN }}
         status: ${{ job.status }}
